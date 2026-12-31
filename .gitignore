@@ -1,0 +1,39 @@
+### IDE ###
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+### Maven ###
+target/
+**/target/
+
+### Local secrets and runtime files ###
+.env
+.runtime/
+logs/
+*.log
+
+### JMeter raw output (HTML reports are committed) ###
+*.jtl
+jmeter/results/
+
+# Portable public source snapshot
+.env.*
+!.env.example
+.runtime/
+面试资料/
+jmeter/data/*
+!jmeter/data/tokens.example.csv
+jmeter/reports/
+docs/evidence/
+docs/perf/
+*.db
+*.sqlite*
+*.key
+*.pem
+*.docx
+*.log
+*.zip
+*.tar.gz

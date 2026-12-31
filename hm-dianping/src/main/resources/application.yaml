@@ -1,0 +1,56 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: flash-sale
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:flash_sale}?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&characterEncoding=utf8
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:}
+  redis:
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:}
+    lettuce:
+      pool:
+        max-active: 10
+        max-idle: 10
+        min-idle: 1
+        time-between-eviction-runs: 10s
+  rabbitmq:
+    host: ${RABBITMQ_HOST:127.0.0.1}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME}
+    password: ${RABBITMQ_PASSWORD}
+    virtual-host: ${RABBITMQ_VHOST:/}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+    listener:
+      simple:
+        acknowledge-mode: manual
+        prefetch: 10
+        concurrency: 2
+        max-concurrency: 4
+        default-requeue-rejected: false
+        retry:
+          enabled: false
+  jackson:
+    default-property-inclusion: non_null # JSON处理时忽略非空字段
+app:
+  rabbitmq:
+    confirm-timeout-ms: ${RABBITMQ_CONFIRM_TIMEOUT_MS:5000}
+    consumer-max-attempts: ${RABBITMQ_CONSUMER_MAX_ATTEMPTS:3}
+    retry-initial-interval-ms: 1000
+    retry-multiplier: 2.0
+    retry-max-interval-ms: 5000
+  order:
+    timeout-minutes: ${ORDER_TIMEOUT_MINUTES:15}
+    timeout-scan-ms: ${ORDER_TIMEOUT_SCAN_MS:60000}
+mybatis-plus:
+  type-aliases-package: com.flashsale.entity # 别名扫描包
+logging:
+  level:
+    com.flashsale: debug
